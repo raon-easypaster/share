@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>청소년 소그룹 (청소년) - 성탄절을 기다리며</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0fb;
+    --primary: #5A3F94;
+    --dark: #3F2A6B;
+    --accent: #f59e0b;
+    --accent2: #10b981;
+    --light: #ece4f8;
+    --text: #1e293b;
+    --muted: #64748b;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #e6dcf5;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .wrapper { max-width: 800px; margin: 0 auto; padding: 28px 16px; }
+
+  /* 헤더 */
+  .header {
+    background: var(--dark);
+    border-radius: 20px 20px 0 0;
+    padding: 28px 28px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '✨';
+    position: absolute;
+    right: 20px; top: 16px;
+    font-size: 48px;
+    opacity: 0.15;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--dark);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .header-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 6px;
+  }
+  .header-title span { color: var(--accent); }
+  .header-sub {
+    font-size: 13px;
+    color: #d9cdee;
+    margin-bottom: 14px;
+  }
+  .header-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    background: rgba(255,255,255,0.12);
+    color: #ece4f8;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* 섹션 카드 */
+  .card {
+    background: var(--white);
+    padding: 24px 26px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .card:last-child { border-radius: 0 0 20px 20px; }
+  .card-accent {
+    background: linear-gradient(135deg, #f5f0fb, #ece4f8);
+    border-top: 1px solid #d9cdee;
+  }
+  .card-dark {
+    background: var(--dark);
+    border-top: none;
+  }
+  .card-yellow {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border-top: 1px solid #fcd34d;
+  }
+  .card-green {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border-top: 1px solid #6ee7b7;
+  }
+
+  .sec-title {
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-title.light { color: white; }
+  .sec-title.dark { color: var(--dark); }
+  .sec-title.gold { color: #92400e; }
+  .sec-title.green { color: #065f46; }
+
+  .time-badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 400;
+    background: rgba(0,0,0,0.07);
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: inherit;
+    opacity: 0.7;
+  }
+
+  /* 아이스브레이킹 */
+  .warm-q {
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 16px 18px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  /* 말씀 */
+  .scripture {
+    background: #f5f0fb;
+    border-left: 4px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+  .v-num { color: var(--primary); font-weight: 700; margin-right: 2px; }
+  .v-ref { font-size: 11px; color: var(--muted); text-align: right; margin-top: 8px; }
+
+  /* OX 퀴즈 */
+  .quiz-box {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border: 2px solid #e2e8f0;
+  }
+  .quiz-q { font-size: 14px; color: var(--text); margin-bottom: 8px; font-weight: 500; }
+  .quiz-ans {
+    display: flex;
+    gap: 10px;
+  }
+  .quiz-btn {
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: default;
+    border: 2px solid transparent;
+  }
+  .o-btn { background: #dcfce7; color: #15803d; border-color: #86efac; }
+  .x-btn { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .quiz-ans-txt { font-size: 12px; color: var(--muted); align-self: center; margin-left: 4px; }
+
+  /* 토크타임 질문 */
+  .talk-q {
+    margin-bottom: 20px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid #e2e8f0;
+  }
+  .talk-q-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .talk-num {
+    width: 28px; height: 28px;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .talk-tag {
+    font-size: 10px;
+    background: var(--light);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .talk-text { font-size: 15px; color: var(--text); font-weight: 500; line-height: 1.65; }
+  .talk-sub { font-size: 12px; color: var(--muted); margin-top: 6px; font-style: italic; }
+  .ans-line {
+    border: none;
+    border-bottom: 1.5px dashed #cbd5e1;
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    height: 26px;
+    background: transparent;
+  }
+
+  /* 챌린지 */
+  .challenge-box {
+    background: white;
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 2px dashed var(--accent);
+  }
+  .challenge-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: #92400e;
+    margin-bottom: 10px;
+  }
+  .mission-text {
+    font-size: 15px;
+    color: var(--dark);
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: #fffbeb;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+  }
+  .commit-fill {
+    font-size: 14px;
+    color: var(--text);
+    padding: 10px 14px;
+    background: #f5f0fb;
+    border-radius: 8px;
+    border: 1.5px dashed var(--primary);
+    min-height: 44px;
+  }
+
+  /* 기도 */
+  .prayer-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .prayer-card {
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .prayer-card-name {
+    font-size: 11px;
+    color: #d9cdee;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .prayer-card-line {
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+    height: 22px;
+    margin-bottom: 4px;
+  }
+  .close-prayer {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  /* 푸터 */
+  .footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  @media print {
+    body { background: white; }
+    .wrapper { padding: 0; }
+    .header, .card:last-child { border-radius: 0; }
+  }
+  @media (max-width: 600px) {
+    .wrapper { padding: 12px 10px; }
+    .header, .card { padding: 18px 16px; }
+    .header-title { font-size: 22px; }
+    .prayer-cards { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="badge">🔥 청소년 소그룹</div>
+    <div class="header-title">성탄절을 <span>기다리며</span></div>
+    <div class="header-sub">누가복음 1:26-38 | 대림절</div>
+    <div class="header-pills">
+      <span class="pill">📅 2026.12.20</span>
+      <span class="pill">⏱ 75분</span>
+      <span class="pill">라온동행교회</span>
+    </div>
+  </div>
+
+  <div class="card card-dark">
+    <div class="sec-title light">⚡ 웜업 <span class="time-badge">10분</span></div>
+    <div class="warm-q">
+      🎤 성탄절이 코앞이야. 요즘 나는 성탄절을 어떤 마음으로 기다리고 있어?<br>
+      예: "빨리 왔으면 좋겠어" / "솔직히 별 느낌 없어" / "기대되는 게 하나 있어" / 기타 등등<br>
+      <br>
+      🔁 한 명씩 돌아가며 자유롭게 말해보자!
+    </div>
+  </div>
+
+  <div class="card card-accent">
+    <div class="sec-title dark">📖 오늘의 말씀 <span class="time-badge">15분</span></div>
+    <div class="scripture">
+      <span class="v-num">31</span>보라 네가 잉태하여 아들을 낳으리니 그 이름을 예수라 하라<br>
+      <span class="v-num">34</span>나는 남자를 알지 못하니 어찌 이 일이 있으리이까<br>
+      <span class="v-num">37</span>대저 하나님의 모든 말씀은 능하지 못하심이 없느니라<br>
+      <span class="v-num">38</span>주의 여종이오니 말씀대로 내게 이루어지이다
+      <div class="v-ref">누가복음 1:31, 34, 37, 38 (개역개정)</div>
+    </div>
+
+    <p style="font-size: 13px; color: var(--primary); font-weight: 700; margin-bottom: 12px;">✅ 퀴즈 O/X — 맞으면 O, 틀리면 X!</p>
+
+    <div class="quiz-box">
+      <div class="quiz-q">Q1. 마리아는 천사의 말을 듣고 아무것도 묻지 않고 바로 "말씀대로 내게 이루어지이다"라고 대답했다.</div>
+      <div class="quiz-ans">
+        <span class="quiz-btn o-btn">O</span>
+        <span class="quiz-btn x-btn">X ✓</span>
+        <span class="quiz-ans-txt">마리아는 먼저 "어찌 이 일이 있으리이까"라고 물었어요. 이해되지 않는 것을 그냥 넘어가지 않았습니다.</span>
+      </div>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-q">Q2. 천사는 "대저 하나님의 모든 말씀은 능하지 못하심이 없느니라"라고 말했다.</div>
+      <div class="quiz-ans">
+        <span class="quiz-btn o-btn">O ✓</span>
+        <span class="quiz-btn x-btn">X</span>
+        <span class="quiz-ans-txt">누가복음 1:37. 마리아의 질문에 대한 대답의 중심은 하나님이셨어요.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title dark">💬 토크타임 <span class="time-badge">30분</span></div>
+
+    <div class="talk-q">
+      <div class="talk-q-head">
+        <div class="talk-num">1</div>
+        <span class="talk-tag">공감</span>
+      </div>
+      <div class="talk-text">갑자기 예상하지 못한 소식을 들어서 깜짝 놀랐던 적이 있어? 그때 어떤 기분이었어?</div>
+      <div class="talk-sub">마리아도 천사의 인사를 듣고 놀라 "이런 인사가 어찌함인가" 생각했어.</div>
+      <span class="ans-line"></span>
+    </div>
+
+    <div class="talk-q">
+      <div class="talk-q-head">
+        <div class="talk-num">2</div>
+        <span class="talk-tag">솔직</span>
+      </div>
+      <div class="talk-text">해마다 듣는 성탄 이야기라서 "아는 얘기네" 하고 넘어간 적 있어? 솔직히 요즘 이 소식이 얼마나 놀랍게 느껴져?</div>
+      <div class="talk-sub">솔직한 마음을 편하게 나눠봐!</div>
+      <span class="ans-line"></span>
+    </div>
+
+    <div class="talk-q">
+      <div class="talk-q-head">
+        <div class="talk-num">3</div>
+        <span class="talk-tag">도전</span>
+      </div>
+      <div class="talk-text">마리아는 앞일을 다 알지 못한 채 "말씀대로 내게 이루어지이다"라고 했어. 지금 내 나이에 하나님께 맡겨 보고 싶은 것이 있다면 뭐야?</div>
+      <span class="ans-line"></span>
+      <span class="ans-line"></span>
+    </div>
+
+    <div class="talk-q" style="background: #f5f0fb; border-color: var(--primary);">
+      <div class="talk-q-head">
+        <div class="talk-num">4</div>
+        <span class="talk-tag" style="background: var(--primary); color: white;">깊이</span>
+      </div>
+      <div class="talk-text">"예수님이 우리를 위해 이 땅에 오셨다"는 소식이 지금 내 마음에는 얼마나 큰 기쁨으로 다가와? 아직 잘 모르겠다면 그것도 말해줘.</div>
+      <div class="talk-sub">어떤 대답이든 괜찮아. 솔직하게 나눠봐.</div>
+      <span class="ans-line"></span>
+      <span class="ans-line"></span>
+    </div>
+  </div>
+
+  <div class="card card-yellow">
+    <div class="sec-title gold">🎯 이번 주 챌린지 <span class="time-badge">5분</span></div>
+
+    <div class="challenge-box">
+      <div class="challenge-title">📌 이번 주 미션</div>
+      <div class="mission-text">
+        성탄절 전에 누가복음의 성탄 이야기를 천천히 읽고,<br>
+        생각나는 사람 한 명에게 연락해서 그 사람의 이야기를 들어주기
+      </div>
+      <div class="challenge-title" style="margin-top: 12px;">✍️ 나의 다짐</div>
+      <div class="commit-fill">
+        나는 이번 주 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 에게 이런 말을 전하겠어: "_____________________"
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-dark">
+    <div class="sec-title light">🙏 함께 기도 <span class="time-badge">15분</span></div>
+
+    <p style="color: #d9cdee; font-size: 13px; margin-bottom: 14px;">서로의 기도 제목을 쓰고 돌아가며 기도해요!</p>
+
+    <div class="prayer-cards">
+      <div class="prayer-card">
+        <div class="prayer-card-name">이름</div>
+        <div class="prayer-card-line"></div>
+        <div class="prayer-card-line"></div>
+        <div class="prayer-card-line"></div>
+      </div>
+      <div class="prayer-card">
+        <div class="prayer-card-name">이름</div>
+        <div class="prayer-card-line"></div>
+        <div class="prayer-card-line"></div>
+        <div class="prayer-card-line"></div>
+      </div>
+      <div class="prayer-card">
+        <div class="prayer-card-name">이름</div>
+        <div class="prayer-card-line"></div>
+        <div class="prayer-card-line"></div>
+        <div class="prayer-card-line"></div>
+      </div>
+      <div class="prayer-card">
+        <div class="prayer-card-name">이름</div>
+        <div class="prayer-card-line"></div>
+        <div class="prayer-card-line"></div>
+        <div class="prayer-card-line"></div>
+      </div>
+    </div>
+
+    <div class="close-prayer">
+      "주님, 우리를 위해 오신 예수님을 기억하게 해주세요.<br>
+      바쁘다는 이유로 주님을 생각하는 일을 미루지 않게 해주세요.<br>
+      마리아처럼 말씀 앞에 정직하게 묻고 주님께 맡기게 해주세요. 아멘."
+    </div>
+  </div>
+
+  <div class="footer">
+    라온동행교회 청소년부 | 쉬운목사 이광복 | 2026년 12월 20일
+  </div>
+</div>
+</body>
+</html>
